@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adisak</title>
+  <meta name="description" content="หน้าเว็บตัวอย่างภาษาไทย: ยินดีต้อนรับ สร้างเพื่อใช้งานบนเว็บไซต์จริง" />
+  <meta property="og:title" content="ยินดีต้อนรับ — หน้าเว็บตัวอย่าง" />
+  <meta property="og:description" content="หน้าเว็บตัวอย่างภาษาไทย: ยินดีต้อนรับ" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{--accent:#0ea5a4;--bg:#f8fafc;--card:#ffffff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg, rgba(14,165,164,0.08), rgba(99,102,241,0.04));padding:28px 20px}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:48px 0}
+    .title{font-size:clamp(22px,4vw,40px);line-height:1.05;margin:0}
+    .lead{color:var(--muted);margin-top:12px}
+    .hero-cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,42,0.06)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 4px 18px rgba(2,6,23,0.04)}
+    footer{padding:28px 0;color:var(--muted);font-size:14px}
+    @media(min-width:900px){.hero{grid-template-columns:1fr 420px}}
+    /* small form styles */
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #e6e9ef;font-size:14px}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">Adisak</div>
+        <div>
+          <div style="font-weight:700">ยินดี</div>
+          <div class="muted" style="font-size:13px">ยินดีต้อนรับสู่เว็บไซต์ของเรา</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">เกี่ยวกับ</a>
+        <a href="#features">คุณสมบัติ</a>
+        <a href="#contact">ติดต่อ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1 class="title">ยินดีต้อนรับ — เว็บตัวอย่างที่พร้อมใช้งาน</h1>
+        <p class="lead">หน้าเว็บนี้เป็นตัวอย่าง HTML/CSS แบบง่าย เหมาะสำหรับใช้เป็นหน้าต้อนรับหรือหน้าแนะนำบริการ สามารถดาวน์โหลด ปรับแต่ง และนำขึ้นเว็บไซต์ได้ทันที</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="scrollToSection('contact')">ติดต่อเรา</button>
+          <a class="btn btn-ghost" href="#features">ดูคุณสมบัติ</a>
+        </div>
+
+        <div class="cards" style="margin-top:22px">
+          <div class="card">
+            <h3 style="margin:0 0 8px 0">สะอาดและเรียบง่าย</h3>
+            <p class="muted" style="margin:0">โครงสร้างชัดเจน ปรับแต่งง่าย เหมาะกับเว็บไซต์ทั่วไป</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px 0">เป็นมิตรกับมือถือ</h3>
+            <p class="muted" style="margin:0">ใช้เทคนิค responsive ที่ทำงานได้บนจอขนาดต่าง ๆ</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px 0">พร้อมนำขึ้นเว็บไซต์</h3>
+            <p class="muted" style="margin:0">ไฟล์เดียว (single HTML) ที่คุณสามารถอัพโหลดไปยังโฮสต์ได้ทันที</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-labelledby="contact">
+        <h2 id="contact" style="margin-top:0">ติดต่อเรา</h2>
+        <p class="muted">กรอกข้อความเพื่อส่งถึงทีมของเรา — แบบฟอร์มนี้เป็นตัวอย่าง (ไม่ส่งจริง)</p>
+        <form onsubmit="handleSubmit(event)">
+          <input type="text" id="name" placeholder="ชื่อของคุณ" required />
+          <input type="email" id="email" placeholder="อีเมล" required />
+          <textarea id="message" rows="4" placeholder="ข้อความ" required></textarea>
+          <button class="btn btn-primary" type="submit">ส่งข้อความ</button>
+          <div id="form-status" class="muted" style="font-size:13px"></div>
+        </form>
+        <script>
+          function handleSubmit(e){
+            e.preventDefault();
+            var status = document.getElementById('form-status');
+            status.textContent = 'ขอบคุณ! ข้อความของคุณถูกบันทึกไว้ในเครื่อง (ตัวอย่าง)';
+            // ในการใช้งานจริง ให้เชื่อมต่อกับ API หรือระบบรับฟอร์ม เช่น Formspree, Netlify Forms, หรือ backend ของคุณ
+            setTimeout(()=>status.textContent='เราจะติดต่อกลับในไม่ช้า',2200);
+          }
+          function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+        </script>
+      </aside>
+    </section>
+
+    <section id="about" class="card" style="margin-top:18px">
+      <h2>เกี่ยวกับ</h2>
+      <p class="muted">หน้านี้สร้างขึ้นเพื่อเป็นตัวอย่างการออกแบบหน้าเว็บภาษาไทย ใช้โครงสร้างที่เป็นมิตรต่อ SEO และเข้าถึงได้ง่าย คุณสามารถแก้ไขข้อความ สี หรือรูปภาพ เพื่อให้เข้ากับแบรนด์ของคุณ</p>
+    </section>
+
+    <section id="features" style="margin-top:18px">
+      <div class="cards">
+        <div class="card">
+          <h3>SEO เบื้องต้น</h3>
+          <p class="muted">มี meta tags และโครงสร้างหัวเรื่องที่เหมาะสม</p>
+        </div>
+        <div class="card">
+          <h3>เข้าถึงได้</h3>
+          <p class="muted">ใช้ semantic elements และ form ที่เป็นมิตรกับผู้ใช้</p>
+        </div>
+        <div class="card">
+          <h3>ปรับแต่งง่าย</h3>
+          <p class="muted">แก้ไข CSS และข้อความได้ทันที</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <div style="border-top:1px solid rgba(2,6,23,0.04);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <div class="muted">© "ยินดี" — สร้างโดย ตัวอย่างโค้ด</div>
+      <div class="muted">คู่มือการใช้งาน: บันทึกไฟล์เป็น <code>welcome-page.html</code> แล้วอัพโหลดไปยังโฮสต์ เช่น Netlify, Vercel, หรือโฟลเดอร์ public ของเว็บเซิร์ฟเวอร์</div>
+    </div>
+  </footer>
+</body>
+</html>
