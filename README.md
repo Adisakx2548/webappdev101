@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ webappdev101
+# ✦ portfolio-dev
 
 *A cosmic-themed personal developer portfolio built for speed, motion, and clean presentation.*
 
@@ -16,7 +16,7 @@
 
 ## Overview
 
-`webappdev101` is a responsive single-page developer portfolio featuring a dark cosmic aesthetic, interactive micro-animations, bilingual content switching, and zero-backend static hosting on **Cloudflare Workers**.
+`portfolio-dev` is a responsive single-page developer portfolio featuring a dark cosmic aesthetic, interactive micro-animations, bilingual content switching, and zero-backend static hosting on **Cloudflare Workers**.
 
 ## ✨ Highlights
 
