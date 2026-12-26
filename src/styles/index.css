@@ -1,0 +1,591 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-cosmic: #020617;
+  --bg-cosmic-deep: #04091b;
+  --bg-card: rgba(9, 19, 44, 0.72);
+  --bg-card-strong: rgba(11, 23, 54, 0.88);
+  --bg-card-hover: rgba(15, 31, 70, 0.85);
+  --bg-input: rgba(255, 255, 255, 0.055);
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-blue: rgba(59, 130, 246, 0.28);
+  --border-blue-strong: rgba(59, 130, 246, 0.55);
+
+  --accent-blue: #2563eb;
+  --accent-blue-bright: #3b82f6;
+  --accent-blue-glow: rgba(37, 99, 235, 0.42);
+  --accent-cyan: #60a5fa;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-cosmic);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-cosmic);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-blue-bright);
+    outline-offset: 2px;
+  }
+}
+
+/* Cosmic glass card surface with live cursor-following spotlight */
+.cosmic-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  background: linear-gradient(155deg, rgba(12, 24, 56, 0.8) 0%, rgba(5, 11, 28, 0.82) 100%);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 18px 40px -24px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease, background 220ms ease;
+}
+
+.cosmic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(96, 165, 250, 0.16),
+    rgba(37, 99, 235, 0.05) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cosmic-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cosmic-card:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow:
+    0 22px 48px -22px rgba(37, 99, 235, 0.46),
+    inset 0 1px 0 rgba(147, 197, 253, 0.2);
+}
+
+.cosmic-card:hover::before {
+  opacity: 1;
+}
+
+/* Subtle interactive 3D tilt responding to mouse position */
+.tilt-surface {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease,
+    box-shadow 260ms ease;
+  transform-style: preserve-3d;
+}
+
+.tilt-surface:hover {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.015);
+}
+
+/* Continuous animated diagonal light sweep on stat cards */
+@keyframes streakSweep {
+  0% {
+    transform: translateX(-85%) rotate(2deg);
+  }
+  55%, 100% {
+    transform: translateX(85%) rotate(2deg);
+  }
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(10, 22, 52, 0.88) 0%, rgba(5, 11, 28, 0.92) 55%, rgba(16, 36, 84, 0.65) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -28px rgba(37, 99, 235, 0.45);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: linear-gradient(
+    118deg,
+    transparent 38%,
+    rgba(96, 165, 250, 0.15) 47%,
+    rgba(219, 234, 254, 0.26) 50%,
+    rgba(59, 130, 246, 0.08) 54%,
+    transparent 62%
+  );
+  animation: streakSweep 6.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.stat-card:nth-child(2)::before {
+  animation-delay: 1.1s;
+}
+
+.stat-card:nth-child(3)::before {
+  animation-delay: 2.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: rgba(96, 165, 250, 0.58);
+  box-shadow: 0 26px 64px -22px rgba(37, 99, 235, 0.72);
+}
+
+/* Pill navigation glass container */
+.pill-nav {
+  background: linear-gradient(180deg, rgba(14, 24, 48, 0.88) 0%, rgba(7, 13, 30, 0.92) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 14px 36px -12px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(59, 130, 246, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Custom thin electric-blue scrollbar */
+.cosmic-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cosmic-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+  border-radius: 9999px;
+}
+
+.cosmic-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 9999px;
+}
+
+.cosmic-scroll::-webkit-scrollbar-thumb:hover {
+  background: #60a5fa;
+}
+
+/* Smooth portrait bottom mask into cosmic background */
+.portrait-fade {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% {
+    opacity: 0.46;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.animate-aura {
+  animation: auraPulse 4.6s ease-in-out infinite;
+}
+
+@keyframes nebulaDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, 28px, 0) scale(1.08);
+  }
+}
+
+@keyframes nebulaDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-38px, -24px, 0) scale(1.1);
+  }
+}
+
+@keyframes nebulaDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -20px, 0) scale(1.05);
+  }
+}
+
+.animate-nebula-a {
+  animation: nebulaDriftA 18s ease-in-out infinite;
+}
+
+.animate-nebula-b {
+  animation: nebulaDriftB 22s ease-in-out infinite;
+}
+
+.animate-nebula-c {
+  animation: nebulaDriftC 20s ease-in-out infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursorBlink 900ms step-end infinite;
+}
+
+@keyframes mascotBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+.animate-mascot {
+  animation: mascotBounce 2.6s ease-in-out infinite;
+}
+
+@keyframes equalizer {
+  0%, 100% {
+    height: 25%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+.eq-bar-1 { animation: equalizer 0.8s ease-in-out infinite; }
+.eq-bar-2 { animation: equalizer 0.65s ease-in-out 0.2s infinite; }
+.eq-bar-3 { animation: equalizer 0.9s ease-in-out 0.4s infinite; }
+
+/* Primary glowing blue button with running sheen sweep */
+@keyframes buttonSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  65%, 100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.btn-electric {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 8px 24px -8px rgba(37, 99, 235, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.btn-electric::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  animation: buttonSheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-electric:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 12px 30px -6px rgba(59, 130, 246, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-electric:active {
+  transform: translateY(0px) scale(0.97);
+  opacity: 0.86;
+}
+
+/* Stagger pop-in animation for portfolio tab items */
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-in {
+  animation: cardPopIn 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Modal backdrop & spring dialog fade in/out when clicking a project/certificate */
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPopOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+}
+
+.animate-backdrop-in {
+  animation: backdropFade 240ms ease-out both;
+}
+
+.animate-backdrop-out {
+  animation: backdropFadeOut 220ms ease-in both;
+}
+
+.animate-modal-in {
+  animation: modalPopIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-out {
+  animation: modalPopOut 210ms ease-in both;
+}
+
+/* Glossy hover shine sweep across portfolio cards */
+.portfolio-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-shine::after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(147, 197, 253, 0.16) 45%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(147, 197, 253, 0.1) 55%,
+    transparent 100%
+  );
+  transform: translateX(-160%) rotate(8deg);
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.portfolio-shine:hover::after {
+  transform: translateX(340%) rotate(8deg);
+}
+
+/* Animated bar bounce inside GoodNight thumbnail */
+@keyframes barPulse {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.76);
+  }
+}
+
+.bar-breathe-1 { transform-origin: bottom; animation: barPulse 2.6s ease-in-out infinite; }
+.bar-breathe-2 { transform-origin: bottom; animation: barPulse 2.9s ease-in-out 0.3s infinite; }
+.bar-breathe-3 { transform-origin: bottom; animation: barPulse 2.4s ease-in-out 0.6s infinite; }
+.bar-breathe-4 { transform-origin: bottom; animation: barPulse 3.1s ease-in-out 0.9s infinite; }
+.bar-breathe-5 { transform-origin: bottom; animation: barPulse 2.7s ease-in-out 1.2s infinite; }
+
+/* Icon pop on active tab / hover */
+@keyframes iconPop {
+  0% { transform: scale(0.75) rotate(-8deg); }
+  65% { transform: scale(1.18) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.animate-icon-pop {
+  animation: iconPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Gentle floating & star twinkle for custom SVG card illustrations */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+.animate-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.animate-star-twinkle-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starTwinkle 3.2s ease-in-out 0.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-float,
+  .animate-aura,
+  .animate-nebula-a,
+  .animate-nebula-b,
+  .animate-nebula-c,
+  .animate-mascot,
+  .animate-card-in,
+  .animate-backdrop-in,
+  .animate-backdrop-out,
+  .animate-modal-in,
+  .animate-modal-out,
+  .animate-icon-pop,
+  .animate-float-gentle,
+  .animate-star-twinkle,
+  .animate-star-twinkle-delay,
+  .bar-breathe-1,
+  .bar-breathe-2,
+  .bar-breathe-3,
+  .bar-breathe-4,
+  .bar-breathe-5,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .stat-card::before,
+  .btn-electric::after {
+    animation: none;
+  }
+
+  .portfolio-shine::after {
+    display: none;
+  }
+
+  .stat-card:hover,
+  .cosmic-card:hover,
+  .btn-electric:hover {
+    transform: none;
+  }
+}

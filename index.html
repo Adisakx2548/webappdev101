@@ -1,104 +1,22 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>แนะนำตัว อดิศักดิ์ เกาะสังข์</title>
-
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: "Prompt", sans-serif;
-            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 650px;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(6px);
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .profile {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .profile img {
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid white;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            transition: 0.3s;
-        }
-
-        .profile img:hover {
-            transform: scale(1.06);
-        }
-
-        h1 {
-            text-align: center;
-            color: #333;
-            font-size: 32px;
-            margin-bottom: 10px;
-        }
-
-        p {
-            font-size: 18px;
-            color: #444;
-            line-height: 1.8;
-        }
-
-        .highlight {
-            font-weight: bold;
-            color: #0077ff;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-            color: #555;
-            opacity: 0.8;
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="container">
-        <div class="profile">
-            <img src="Img/IMG_20240610_165950_666_1_11zon.jpg" alt="Profile Image" />
-        </div>
-
-        <h1>แนะนำตัว</h1>
-
-        <p>สวัสดีครับ ผมชื่อ <span class="highlight">นายอดิศักดิ์ เกาะสังข์</span></p>
-        <p>อายุ 20 ปี</p>
-        <p>กำลังศึกษาอยู่ที่ <span class="highlight">University of Phayao</span></p>
-        <p>คณะ ICT สาขา <span class="highlight">Computer Science</span></p>
-        <p>ยินดีต้อนรับเข้าสู่เว็บไซต์แนะนำตัวของผมครับ 😊</p>
-
-        <div class="footer">
-            © 2025 Adisak Portfolio
-        </div>
-    </div>
-
-</body>
+    <title>Adisak Kaosang — Full-Stack Developer Intern</title>
+    <meta
+      name="description"
+      content="Portfolio of Adisak Kaosang — Computer Science student at the University of Phayao and Full-Stack Developer Intern specializing in TypeScript, React, Next.js, Node.js, and PostgreSQL."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
